@@ -1,0 +1,6 @@
+assets/
+design-source/
+node_modules/
+docs/
+README.md
+tests/results-*.json

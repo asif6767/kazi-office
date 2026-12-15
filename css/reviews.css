@@ -1,0 +1,225 @@
+.rv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  cursor: pointer;
+}
+.rv-card .review-text {
+  margin: 0;
+}
+.rv-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rv-thumbs {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+.rv-thumbs-1 {
+  grid-template-columns: 1fr;
+}
+.rv-thumbs .img-frame {
+  border-radius: var(--r1);
+}
+.rv-thumbs-2 .img-frame {
+  --ratio: 4/3;
+}
+.rv-thumbs-1 .img-frame {
+  --ratio: 8/3;
+}
+.rv-card .review-author {
+  margin-top: auto;
+}
+.rv-more {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--gr-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rv-list {
+  display: grid;
+  gap: 1.1rem;
+}
+.rv-more-wrap,
+.rv-count {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 0;
+}
+.rv-count {
+  color: var(--ts);
+  font-size: 0.9rem;
+}
+.rv-detail {
+  max-width: 760px;
+}
+.rv-d-meta {
+  color: var(--ts);
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+}
+.rv-d-stars .stars {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+.rv-d-text {
+  line-height: 1.95;
+  color: var(--tm);
+  margin: 0.4rem 0 1.3rem;
+  white-space: pre-line;
+}
+.rv-d-sub {
+  font-family: 'Noto Serif Bengali', serif;
+  font-size: 1rem;
+  color: var(--gd);
+  margin: 0 0 0.7rem;
+}
+.rv-photos {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+.rv-photos-1 {
+  grid-template-columns: 1fr;
+}
+.rv-photos .img-frame {
+  border-radius: var(--r3);
+}
+.rv-d-kazi {
+  display: inline-block;
+  margin-top: 1.3rem;
+  font-weight: 700;
+  color: var(--gr-text);
+}
+@media (max-width: 560px) {
+  .rv-photos {
+    grid-template-columns: 1fr;
+  }
+}
+.review-date,
+.review-name + .review-date {
+  color: var(--ts);
+}
+.up-box {
+  border: 2px dashed var(--bo, #e0cf9a);
+  border-radius: var(--r3);
+  padding: 0.9rem 1rem;
+  background: var(--gs, #fff9e6);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.up-box.dragging {
+  border-color: var(--gr-text);
+  background: #fff3c4;
+}
+.up-box:focus-within .up-btn {
+  outline: 3px solid var(--gd);
+  outline-offset: 2px;
+}
+.up-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.up-hint {
+  font-size: 0.82rem;
+  color: var(--ts);
+}
+.up-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 0.7rem;
+}
+.up-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.up-item .img-frame {
+  border-radius: var(--r1);
+  border: 1px solid var(--bo, #e0cf9a);
+}
+.up-name {
+  font-size: 0.72rem;
+  color: var(--ts);
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.up-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: rgba(44, 26, 0, 0.82);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.up-del:focus-visible {
+  outline: 3px solid var(--gl);
+}
+.up-msg {
+  margin: 0.6rem 0 0;
+  font-size: 0.84rem;
+  color: var(--tm);
+  min-height: 1.2em;
+}
+.up-warn {
+  margin: 0.6rem 0 0;
+  font-size: 0.84rem;
+  color: #7a3b00;
+  background: #fff1dc;
+  border: 1px solid #f0c98c;
+  border-radius: var(--r1);
+  padding: 0.55rem 0.75rem;
+}
+.form-field .up-consent,
+.up-consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 0.8rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--tm);
+  line-height: 1.65;
+  cursor: pointer;
+}
+.form-field .up-consent[hidden],
+.up-consent[hidden] {
+  display: none;
+}
+.form-field .up-consent input,
+.up-consent input {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  flex: 0 0 20px;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  accent-color: var(--gr-text);
+}

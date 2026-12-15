@@ -1,52 +1,48 @@
-seedReviews();
 injectSharedModals();
 document.getElementById('hDate').min = new Date().toISOString().split('T')[0];
 
-// Populate kazi dropdown
-KAZIS.forEach(k => {
-  document.getElementById('hKazi').innerHTML += `<option value="${k.id}">${k.name}${k.isChief ? ' (প্রধান)' : ''}</option>`;
-});
+KAZIS.forEach(k =>
+  document.getElementById('hKazi').add(new Option(k.name + (k.isChief ? ' (প্রধান)' : ''), k.id))
+);
 
-// Home reviews
 function renderHomeRevs() {
-  const all = getAllReviews();
-  let flat = [];
-  Object.entries(all).forEach(([kid, revs]) => {
-    const k = KAZIS.find(x => x.id === kid);
-    revs.forEach(r => flat.push({ ...r, kaziId: kid, kaziName: k?.name || kid }));
+  const all = getAllReviews(),
+    picks = [];
+  KAZIS.forEach(k => {
+    const latest = (all[k.id] || []).slice().sort((x, y) => y.id - x.id)[0];
+    if (latest && picks.length < 3) picks.push({ ...latest, kaziId: k.id, kaziName: k.name });
   });
-  flat.sort((a, b) => b.id - a.id);
-  const grid = document.getElementById('homeRevGrid');
-  if (!flat.length) {
-    grid.innerHTML = '<p style="color:var(--ts);padding:1rem">এখনও কোনো ফিডব্যাক নেই।</p>';
+  const section = document.getElementById('reviews');
+  if (!picks.length) {
+    section.hidden = true;
     return;
   }
-  grid.innerHTML = flat.slice(0, 3).map(r => `
-    <div class="review-card reveal">
-      <div class="review-quote">"</div>
-      <div class="stars" style="margin-bottom:.5rem">${'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)}</div>
-      ${r.photo ? `<div class="review-photo"><img src="${r.photo}" alt="ছবি" onclick="openLightbox('${r.photo}')"></div>` : ''}
-      <p class="review-text">${escH(r.text)}</p>
-      <div class="review-author"><div class="review-avatar">👤</div><div>
-        <div class="review-name">${escH(r.name)}</div>
-        <div class="review-date">${escH(r.location)} · <a href="kazi-profile.html?id=${r.kaziId}" style="color:var(--gr)">${escH(r.kaziName)}</a></div>
-      </div></div>
-    </div>`).join('');
+  document.getElementById('homeRevGrid').innerHTML = picks.map(reviewCardHTML).join('');
   document.querySelectorAll('#homeRevGrid .reveal').forEach(el => _revObs.observe(el));
 }
 renderHomeRevs();
-_onReviewAdded = () => renderHomeRevs();
 
-function submitHomeBooking() {
-  const g = document.getElementById('hGroom').value.trim();
-  const b = document.getElementById('hBride').value.trim();
-  const p = document.getElementById('hPhone').value.trim();
-  const s = document.getElementById('hService').value;
-  const d = document.getElementById('hDate').value;
-  if (!g || !b || !p || !s || !d) { toast('⚠ সকল * চিহ্নিত তথ্য পূরণ করুন।'); return; }
-  ['hGroom', 'hBride', 'hPhone', 'hNote'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('hService').selectedIndex = 0;
-  document.getElementById('hKazi').selectedIndex = 0;
-  document.getElementById('hDate').value = '';
-  openModal('_successModal');
+async function submitHomeBooking() {
+  const v = id => document.getElementById(id).value.trim();
+  const d = {
+    groom: v('hGroom'),
+    bride: v('hBride'),
+    phone: v('hPhone'),
+    service: v('hService'),
+    date: v('hDate'),
+    note: v('hNote'),
+    kaziName: document.getElementById('hKazi').selectedOptions[0]?.value
+      ? document.getElementById('hKazi').selectedOptions[0].text
+      : 'যেকোনো কাজী',
+  };
+  const err = validateBooking(d);
+  if (err) {
+    toast(err);
+    return;
+  }
+  const btn = document.querySelector('.bksub');
+  setBusy(btn, true, '⏳ পাঠানো হচ্ছে…');
+  const r = await sendBooking(d);
+  setBusy(btn, false);
+  goHi(r);
 }

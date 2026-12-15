@@ -1,0 +1,306 @@
+{
+  "label": "after",
+  "passed": 42,
+  "total": 42,
+  "tests": [
+    {
+      "id": "S01_repo_hygiene",
+      "doc": "No stray/duplicate files shipped with the site",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "S02_no_dead_hash_links",
+      "doc": "No href=\"#\" placeholder links",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "S03_third_party_scripts_pinned_with_sri",
+      "doc": "Cross-origin scripts are version-pinned and carry integrity + crossorigin",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "S04_head_metadata",
+      "doc": "Every page has meta description and a favicon",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "S05_fonts_not_render_blocking_import",
+      "doc": "Google Fonts are not loaded through a CSS @import chain",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "S06_published_feedback_data",
+      "doc": "data/reviews.js: 4 for the chief kazi, 8 for each other kazi, 1-2 existing pictures each, unique ids",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.1
+    },
+    {
+      "id": "B01_pages_load_without_js_errors",
+      "doc": "No uncaught JS errors on load, even when third-party scripts fail to load",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 4.2
+    },
+    {
+      "id": "B02_no_placeholder_contact_data",
+      "doc": "No placeholder phone/WhatsApp/address is rendered or linked",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 3.7
+    },
+    {
+      "id": "B03_valid_booking_opens_hi_even_if_email_fails",
+      "doc": "Valid home booking + click -> hi.html opens; status=failed when the email could not be sent",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.0
+    },
+    {
+      "id": "B04_home_booking_is_delivered_then_opens_hi",
+      "doc": "Booking is e-mailed (payload checked) and hi.html opens with status=sent",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.4
+    },
+    {
+      "id": "B05_modal_booking_opens_hi_and_emails",
+      "doc": "Per-kazi booking modal: e-mailed + hi.html (status=sent); still hi.html (status=failed) if mail fails",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.5
+    },
+    {
+      "id": "B06_service_form_opens_hi_with_true_status",
+      "doc": "Service request opens hi.html; status reflects whether the e-mail really went out",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 5.2
+    },
+    {
+      "id": "B07_service_form_does_not_fake_document_upload",
+      "doc": "Uploaded documents are either truly delivered or the upload UI is not offered",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 1.4
+    },
+    {
+      "id": "B08_service_form_filename_not_injectable",
+      "doc": "File names are escaped (no attribute injection)",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.8
+    },
+    {
+      "id": "B09_join_form_does_not_store_pii_locally",
+      "doc": "National ID / DOB / address are never persisted in browser storage",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 9.1
+    },
+    {
+      "id": "B10_join_form_opens_hi_and_keeps_no_personal_data",
+      "doc": "Join form opens hi.html (status=failed when mail fails) and leaves no personal data in browser storage",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 8.8
+    },
+    {
+      "id": "B11_feedback_is_moderated_not_stored_locally",
+      "doc": "Feedback is delivered to the office, honest on failure, and never kept in browser storage",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 6.5
+    },
+    {
+      "id": "B12_stored_review_data_cannot_inject_script",
+      "doc": "Legacy/tampered localStorage is ignored (and purged), never rendered as HTML",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.3
+    },
+    {
+      "id": "B13_published_feedback_follows_the_reviewsVerified_switch",
+      "doc": "Published feedback is visible with the shipped config and completely hidden when reviewsVerified=false",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 5.7
+    },
+    {
+      "id": "B14_no_horizontal_overflow",
+      "doc": "No sideways scrolling at 320/360/390/768/1280 px",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 33.1
+    },
+    {
+      "id": "B15_modal_accessibility",
+      "doc": "Modals: role=dialog, focus moves in, Escape closes, focus returns",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.4
+    },
+    {
+      "id": "B16_landmarks_and_headings",
+      "doc": "Each page has one <main>, one <h1>, a skip link and labelled navs/toggle",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 6.7
+    },
+    {
+      "id": "B17_all_form_controls_have_accessible_names",
+      "doc": "Every visible input/select/textarea has a programmatic label",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 3.6
+    },
+    {
+      "id": "B18_reduced_motion_respected",
+      "doc": "prefers-reduced-motion disables animations/transitions",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 1.3
+    },
+    {
+      "id": "B19_axe_wcag22aa",
+      "doc": "axe-core: zero serious/critical WCAG 2.x A/AA violations on every page",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 21.8
+    },
+    {
+      "id": "B20_mobile_nav_works",
+      "doc": "Hamburger opens and closes the mobile menu and reports its state",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.2
+    },
+    {
+      "id": "B21_kazi_profile_unknown_id_is_safe",
+      "doc": "kazi-profile.html with a hostile/unknown ?id falls back safely",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 1.0
+    },
+    {
+      "id": "B22_text_contrast_computed",
+      "doc": "WCAG AA text contrast: computed for solid backgrounds, pixel-sampled for gradients",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 19.0
+    },
+    {
+      "id": "B23_feedback_page_renders_when_cdn_blocked",
+      "doc": "Core page content renders even if the third-party email script fails to load",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 1.5
+    },
+    {
+      "id": "B24_sample_contacts_shown_and_blank_config_hides",
+      "doc": "Shipped sample contacts/certificates render; an emptied config hides them (never placeholders)",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 3.7
+    },
+    {
+      "id": "B26_every_form_opens_hi_after_success",
+      "doc": "All six submit paths open hi.html after delivery (and stay put on failure)",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 17.9
+    },
+    {
+      "id": "B27_images_and_map_fill_their_frames",
+      "doc": "Every photo, certificate image and the map exactly fill their frame (cover, no gap, no overflow) at desktop and mobile",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 27.6
+    },
+    {
+      "id": "B28_hi_page_shows_hi_69_with_separate_nearly_empty_files",
+      "doc": "hi.html shows only 'Hi 69'; css/hi.css and js/hi.js exist as separate, nearly empty files; no inline code",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 0.6
+    },
+    {
+      "id": "B25_no_visible_placeholder_text",
+      "doc": "No visible file paths, 'coming soon'/TODO text or instructions to the site owner",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 7.3
+    },
+    {
+      "id": "B29_divorce_form_accepts_past_marriage_date",
+      "doc": "A marriage date in the past is valid in the divorce form (regression: date rule must only apply to appointment dates)",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 2.8
+    },
+    {
+      "id": "B30_incomplete_or_invalid_forms_do_not_open_hi",
+      "doc": "hi.html opens only after the form is filled in correctly",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 18.3
+    },
+    {
+      "id": "B31_feedback_cards_open_detail_with_full_comment_and_pictures",
+      "doc": "Clicking any published feedback opens a dialog with the full comment and its 1-2 pictures; keyboard works",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 6.7
+    },
+    {
+      "id": "B32_feedback_filters_profile_counts_and_two_picture_limit",
+      "doc": "Kazi filter and profile pages show 4 (chief) / 8 (others); the picture slot never shows more than two",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 8.6
+    },
+    {
+      "id": "B33_any_picture_shape_fills_every_frame",
+      "doc": "Wide / tall / tiny / square / huge pictures all COMPLETELY fill each frame (pixel-checked, no gaps)",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 121.0
+    },
+    {
+      "id": "B34_picker_accepts_only_real_png_jpg_and_limits_count",
+      "doc": "Feedback picture picker: multiple PNG/JPG, real-signature check, max 3, remove, consent box, warning when delivery is not configured",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 5.1
+    },
+    {
+      "id": "B35_pictures_are_delivered_via_cloudinary_with_honest_outcomes",
+      "doc": "Configured upload: links go into the e-mail, EXIF is stripped, consent required; partial/total failure is reported",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 25.7
+    },
+    {
+      "id": "B36_unconfigured_and_emailjs_attachment_modes",
+      "doc": "Unconfigured: comment still sent, images=none, nothing uploaded. EmailJS mode: attachments within budget; refused attachments fall back to text",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 24.4
+    }
+  ],
+  "external_hosts": [
+    "https://cdn.jsdelivr.net",
+    "https://fonts.googleapis.com",
+    "https://www.google.com"
+  ]
+}
