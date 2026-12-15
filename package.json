@@ -1,0 +1,15 @@
+{
+  "name": "younus-kazi-office-site",
+  "private": true,
+  "description": "Static website for Younus Kazi Office (no build step). package.json exists only for dev-time test tooling.",
+  "scripts": {
+    "check": "python3 tools/check_site.py",
+    "test": "python3 tools/check_site.py && python3 tests/e2e.py local",
+    "serve": "python3 -m http.server 8000",
+    "format": "prettier --write \"**/*.{html,css,js,json,yml}\" && black tests tools"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "prettier": "^3.0.0"
+  }
+}

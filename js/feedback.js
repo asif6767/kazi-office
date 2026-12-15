@@ -1,139 +1,143 @@
-seedReviews();
 injectSharedModals();
 
-// Populate dropdowns
 KAZIS.forEach(k => {
-  document.getElementById('fKazi').innerHTML += `<option value="${k.id}">${k.name} (${k.role})</option>`;
-  document.getElementById('kaziFilter').innerHTML += `<option value="${k.id}">${k.name}</option>`;
+  document.getElementById('fKazi').add(new Option(`${k.name} (${k.role})`, k.id));
+  document.getElementById('kaziFilter').add(new Option(k.name, k.id));
 });
 
-// Star picker — JS based, left to right
+const feedPicker = Uploads.mount(document.getElementById('fPhotos'), 'fp');
+
 let _feedRating = 0;
+const _stars = [...document.querySelectorAll('#starPick label')];
+document.getElementById('starPick').setAttribute('role', 'radiogroup');
+document.getElementById('starPick').setAttribute('aria-label', 'রেটিং');
 function pickStar(n) {
   _feedRating = n;
   document.getElementById('fStarVal').value = n;
-  document.querySelectorAll('#starPick label').forEach((lbl, i) => {
-    lbl.style.color = i < n ? 'var(--gr)' : '#ddd';
+  _stars.forEach((lbl, i) => {
+    lbl.style.color = i < n ? 'var(--gr-text)' : '#9c8b5a';
+    lbl.setAttribute('aria-checked', String(i + 1 === n));
+    lbl.tabIndex = (n ? i + 1 === n : i === 0) ? 0 : -1;
   });
 }
-document.querySelectorAll('#starPick label').forEach((lbl, i) => {
-  lbl.addEventListener('mouseenter', () => {
-    document.querySelectorAll('#starPick label').forEach((l, j) => l.style.color = j <= i ? 'var(--gr)' : '#ddd');
-  });
+_stars.forEach((lbl, i) => {
+  lbl.setAttribute('role', 'radio');
+  lbl.setAttribute('aria-label', `${i + 1} তারা`);
+  lbl.addEventListener('mouseenter', () =>
+    _stars.forEach((l, j) => (l.style.color = j <= i ? 'var(--gr-text)' : '#9c8b5a'))
+  );
   lbl.addEventListener('mouseleave', () => pickStar(_feedRating));
-});
-
-// Photo upload
-let feedPhotoData = null;
-document.getElementById('feedPhoto').addEventListener('change', function () {
-  const file = this.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    feedPhotoData = e.target.result;
-    const p = document.getElementById('feedPhotoPrev'); p.src = feedPhotoData; p.style.display = 'block';
-  };
-  reader.readAsDataURL(file);
-});
-
-// EmailJS initialization
-(function () { emailjs.init({ publicKey: 'off2fO4OdEsS111Xk' }); })();
-
-function submitFeedback() {
-  const name = document.getElementById('fName').value.trim();
-  const loc = document.getElementById('fLoc').value.trim();
-  const kaziId = document.getElementById('fKazi').value;
-  const rating = parseInt(document.getElementById('fStarVal').value) || 0;
-  const text = document.getElementById('fText').value.trim();
-  if (!name || !kaziId || !rating || text.length < 10) { toast('⚠ নাম, কাজী, রেটিং ও মন্তব্য (১০+ অক্ষর) দিন।'); return; }
-  const bn = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
-  const d = new Date(); const dateStr = `${d.getFullYear()} ${bn[d.getMonth()]} ${d.getDate()}`;
-  const kaziName = document.getElementById('fKazi').options[document.getElementById('fKazi').selectedIndex]?.text || kaziId;
-  const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-  addReview(kaziId, { id: Date.now(), name, location: loc || 'বাংলাদেশ', rating, text, photo: feedPhotoData, date: dateStr });
-
-  // Send feedback email via EmailJS to classr489@gmail.com
-  emailjs.send('service_m13lrbx', 'template_3lijeq6', {
-    to_name: 'Admin',
-    to_email: 'classr489@gmail.com',
-    feedback_name: name,
-    feedback_location: loc || 'বাংলাদেশ',
-    feedback_kazi: kaziName,
-    feedback_rating: stars + ' (' + rating + '/5)',
-    feedback_text: text,
-    feedback_date: dateStr
-  }).then(() => {
-    console.log('Feedback email sent to classr489@gmail.com');
-  }).catch(err => {
-    console.warn('Email not sent:', err);
+  lbl.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      pickStar(i + 1);
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const n = Math.min(5, i + 2);
+      pickStar(n);
+      _stars[n - 1].focus();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const n = Math.max(1, i);
+      pickStar(n);
+      _stars[n - 1].focus();
+    }
   });
+});
+pickStar(0);
 
-  // Reset
-  document.getElementById('fName').value = '';
-  document.getElementById('fLoc').value = '';
-  document.getElementById('fText').value = '';
-  document.getElementById('fKazi').selectedIndex = 0;
-  feedPhotoData = null; _feedRating = 0;
-  document.getElementById('fStarVal').value = 0;
-  document.querySelectorAll('#starPick label').forEach(l => l.style.color = '#ddd');
-  const p = document.getElementById('feedPhotoPrev'); p.src = ''; p.style.display = 'none';
-  document.getElementById('feedPhoto').value = '';
-  toast('✅ আপনার মন্তব্য সফলভাবে যোগ হয়েছে!');
-  renderRevWall('all'); renderDynamicPhotos();
+async function submitFeedback() {
+  const g = id => document.getElementById(id).value.trim();
+  const name = g('fName'),
+    loc = g('fLoc') || 'বাংলাদেশ',
+    kaziId = g('fKazi'),
+    text = g('fText');
+  const rating = parseInt(document.getElementById('fStarVal').value, 10) || 0;
+  if (!name || !kaziId || !rating || text.length < 10) {
+    toast('⚠ নাম, কাজী, রেটিং ও মন্তব্য (১০+ অক্ষর) দিন।');
+    return;
+  }
+  const kaziName = document.getElementById('fKazi').selectedOptions[0].text;
+  const files = feedPicker.files();
+  if (files.length && !feedPicker.consent()) {
+    toast('⚠ ছবি পাঠাতে প্রকাশের সম্মতি-বাক্সে টিক দিন।');
+    document.getElementById('fpConsent').focus();
+    return;
+  }
+  const btn = document.querySelector('button[onclick*="submitFeedback"]');
+  setBusy(btn, true, files.length ? '⏳ ছবিসহ পাঠানো হচ্ছে…' : '⏳ পাঠানো হচ্ছে…');
+  const r = await sendFeedback({
+    name,
+    loc,
+    kaziName,
+    rating,
+    text,
+    files,
+    consent: files.length ? feedPicker.consent() : false,
+  });
+  setBusy(btn, false);
+  goHi(r);
 }
 
 function getAllFlat() {
-  const all = getAllReviews(); let flat = [];
-  Object.entries(all).forEach(([kid, revs]) => {
+  const flat = [];
+  Object.entries(getAllReviews()).forEach(([kid, revs]) => {
     const k = KAZIS.find(x => x.id === kid);
     revs.forEach(r => flat.push({ ...r, kaziId: kid, kaziName: k?.name || kid }));
   });
   return flat.sort((a, b) => b.id - a.id);
 }
 
-function renderRevWall(filter, kaziId = '') {
-  let revs = getAllFlat();
-  if (kaziId) revs = revs.filter(r => r.kaziId === kaziId);
-  if (filter === '5') revs = revs.filter(r => r.rating === 5);
-  if (filter === 'photo') revs = revs.filter(r => r.photo);
-  const wall = document.getElementById('revWall');
-  if (!revs.length) { wall.innerHTML = '<div class="no-rev">💬 এই বিভাগে কোনো মন্তব্য নেই।</div>'; return; }
-  wall.innerHTML = revs.map(r => `
-    <div class="review-card">
-      <div class="review-quote">"</div>
-      <a href="kazi-profile.html?id=${r.kaziId}" class="rev-card-kazi-tag">👤 ${escH(r.kaziName)}</a>
-      <div class="stars" style="margin-bottom:.5rem">${'★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)}</div>
-      ${r.photo ? `<div class="review-photo"><img src="${r.photo}" alt="ছবি" onclick="openLightbox('${r.photo}')"></div>` : ''}
-      <p class="review-text">${escH(r.text)}</p>
-      <div class="review-author">
-        <div class="review-avatar">👤</div>
-        <div><div class="review-name">${escH(r.name)}</div><div class="review-date">${escH(r.location)} · ${r.date || ''}</div></div>
-      </div>
-    </div>`).join('');
-}
+const WALL_PAGE = 9;
+let _wallShown = WALL_PAGE,
+  _wallFilter = { filter: 'all', kaziId: '' };
 
+function drawWall(focusIndex) {
+  let revs = getAllFlat();
+  if (_wallFilter.kaziId) revs = revs.filter(r => r.kaziId === _wallFilter.kaziId);
+  if (_wallFilter.filter === '5') revs = revs.filter(r => r.rating === 5);
+  if (_wallFilter.filter === 'photo') revs = revs.filter(r => reviewPhotos(r).length);
+  const wall = document.getElementById('revWall');
+  if (!revs.length) {
+    wall.innerHTML = '<div class="no-rev">💬 এই বিভাগে এখনও কোনো প্রকাশিত ফিডব্যাক নেই।</div>';
+    return;
+  }
+  const rest = revs.length - _wallShown;
+  wall.innerHTML =
+    `<p class="rv-count" role="status">মোট ${revs.length.toLocaleString('bn-BD')}টি ফিডব্যাক — যেকোনোটিতে ক্লিক করে পূর্ণ মন্তব্য ও ছবি দেখুন</p>` +
+    revs.slice(0, _wallShown).map(reviewCardHTML).join('') +
+    (rest > 0
+      ? `<div class="rv-more-wrap"><button type="button" class="btn btn-outline" id="rvLoadMore">আরও দেখুন (${rest.toLocaleString('bn-BD')}টি বাকি)</button></div>`
+      : '');
+  if (focusIndex != null)
+    wall.querySelectorAll('.rv-card')[focusIndex]?.querySelector('.rv-more')?.focus();
+}
+function renderRevWall(filter, kaziId = '') {
+  _wallFilter = { filter, kaziId };
+  _wallShown = WALL_PAGE;
+  drawWall();
+}
+document.addEventListener('click', e => {
+  if (e.target.id !== 'rvLoadMore') return;
+  const prev = _wallShown;
+  _wallShown += WALL_PAGE;
+  drawWall(prev);
+});
 function filterRevs(filter, btn) {
-  document.querySelectorAll('.rfbtn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+  document.querySelectorAll('.rfbtn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
   document.getElementById('kaziFilter').value = '';
   renderRevWall(filter, '');
 }
 function filterByKazi(kaziId) {
-  document.querySelectorAll('.rfbtn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.rfbtn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
   renderRevWall('all', kaziId);
 }
-
-function renderDynamicPhotos() {
-  const photos = getAllFlat().filter(r => r.photo);
-  const grid = document.getElementById('dynamicPhotoGrid');
-  grid.innerHTML = photos.map(r => `
-    <div class="photo-tile" onclick="openLightbox('${r.photo}')">
-      <img src="${r.photo}" alt="${escH(r.name)}-এর ছবি">
-      <div class="tile-ov">🔍</div>
-    </div>`).join('');
-}
-
-function tryLightbox(tile) {
-  const img = tile.querySelector('img'); if (img) openLightbox(img.src);
-}
-
 renderRevWall('all');
-renderDynamicPhotos();

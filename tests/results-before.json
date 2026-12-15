@@ -1,0 +1,222 @@
+{
+  "label": "before",
+  "passed": 2,
+  "total": 30,
+  "tests": [
+    {
+      "id": "S01_repo_hygiene",
+      "doc": "No stray/duplicate files shipped with the site",
+      "status": "FAIL",
+      "detail": "Main.java (unrelated Hello-World file) is in the site root; root kazis.js duplicates data/kazis.js; Gemini_Generated_Image_yjc497yjc497yjc4.png is 1966 KB in the site root (hero image should be optimised)",
+      "seconds": 0.0
+    },
+    {
+      "id": "S02_no_dead_hash_links",
+      "doc": "No href=\"#\" placeholder links",
+      "status": "FAIL",
+      "detail": "dead href=\"#\" links -> index.html: 2, kazis.html: 2, kazi-profile.html: 3, feedback.html: 3, join-kazi.html: 3, about.html: 2",
+      "seconds": 0.0
+    },
+    {
+      "id": "S03_third_party_scripts_pinned_with_sri",
+      "doc": "Cross-origin scripts are version-pinned and carry integrity + crossorigin",
+      "status": "FAIL",
+      "detail": "index.html: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js lacks SRI/crossorigin; index.html: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js not pinned to an exact version; feedback.html: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js lacks SRI/crossorigin; feedback.html: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js not pinned to an exact version; join-kazi.html: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js lacks SRI/crossorigin; join-kazi.html: https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js not pinned to an exact version",
+      "seconds": 0.0
+    },
+    {
+      "id": "S04_head_metadata",
+      "doc": "Every page has meta description and a favicon",
+      "status": "FAIL",
+      "detail": "index.html: no favicon; kazis.html: no meta description; kazis.html: no favicon; kazi-profile.html: no meta description; kazi-profile.html: no favicon; feedback.html: no meta description; feedback.html: no favicon; join-kazi.html: no meta description; join-kazi.html: no favicon; about.html: no meta description; about.html: no favicon",
+      "seconds": 0.0
+    },
+    {
+      "id": "S05_fonts_not_render_blocking_import",
+      "doc": "Google Fonts are not loaded through a CSS @import chain",
+      "status": "FAIL",
+      "detail": "style.css uses @import for fonts (render-blocking request chain)",
+      "seconds": 0.0
+    },
+    {
+      "id": "B01_pages_load_without_js_errors",
+      "doc": "No uncaught JS errors on load, even when third-party scripts fail to load",
+      "status": "FAIL",
+      "detail": "index.html: emailjs is not defined | feedback.html: emailjs is not defined | join-kazi.html: emailjs is not defined",
+      "seconds": 3.8
+    },
+    {
+      "id": "B02_no_placeholder_contact_data",
+      "doc": "No placeholder phone/WhatsApp/address is rendered or linked",
+      "status": "FAIL",
+      "detail": "index.html: 10 (link tel:+880XXXXXXXXXX) | kazis.html: 4 (link tel:+880XXXXXXXXXX) | kazi-profile.html: 5 (link tel:+880XXXXXXXXXX) | feedback.html: 3 (link tel:+880XXXXXXXXXX) | join-kazi.html: 3 (link tel:+880XXXXXXXXXX) | about.html: 4 (link tel:+880XXXXXXXXXX)",
+      "seconds": 3.5
+    },
+    {
+      "id": "B03_home_booking_no_false_confirmation",
+      "doc": "Booking form never shows 'confirmed' when nothing was delivered",
+      "status": "FAIL",
+      "detail": "success/confirmation modal opened although no network request or storage happened",
+      "seconds": 3.3
+    },
+    {
+      "id": "B04_home_booking_is_delivered",
+      "doc": "Booking form actually transmits the request and only then confirms",
+      "status": "FAIL",
+      "detail": "expected 1 delivery call, saw 0",
+      "seconds": 2.4
+    },
+    {
+      "id": "B05_modal_booking_is_delivered_and_honest",
+      "doc": "Per-kazi booking modal: honest on failure, delivers on success",
+      "status": "FAIL",
+      "detail": "confirmation shown although delivery failed",
+      "seconds": 2.5
+    },
+    {
+      "id": "B06_service_form_honest_on_delivery_failure",
+      "doc": "Service application never reports success when delivery fails",
+      "status": "FAIL",
+      "detail": "success message shown after a failed send (class='sd-msg sd-msg-success')",
+      "seconds": 4.6
+    },
+    {
+      "id": "B07_service_form_does_not_fake_document_upload",
+      "doc": "Uploaded documents are either truly delivered or the upload UI is not offered",
+      "status": "FAIL",
+      "detail": "file input exists, but the file content is never included in what is sent",
+      "seconds": 4.7
+    },
+    {
+      "id": "B08_service_form_filename_not_injectable",
+      "doc": "File names are escaped (no attribute injection)",
+      "status": "FAIL",
+      "detail": "attacker-controlled file name executed script (attribute injection)",
+      "seconds": 2.7
+    },
+    {
+      "id": "B09_join_form_does_not_store_pii_locally",
+      "doc": "National ID / DOB / address are never persisted in browser storage",
+      "status": "FAIL",
+      "detail": "NID number was written to localStorage in plaintext",
+      "seconds": 10.1
+    },
+    {
+      "id": "B10_join_form_honest_on_delivery_failure",
+      "doc": "Applicant is not told 'submitted' when delivery failed; form data is kept",
+      "status": "FAIL",
+      "detail": "success modal opened after a failed send",
+      "seconds": 11.4
+    },
+    {
+      "id": "B11_feedback_is_moderated_not_stored_locally",
+      "doc": "Feedback is delivered to the office, honest on failure, and never kept in browser storage",
+      "status": "FAIL",
+      "detail": "text was wiped although delivery failed",
+      "seconds": 2.9
+    },
+    {
+      "id": "B12_stored_review_data_cannot_inject_script",
+      "doc": "Legacy/tampered localStorage is ignored (and purged), never rendered as HTML",
+      "status": "FAIL",
+      "detail": "stored field executed script on render",
+      "seconds": 2.2
+    },
+    {
+      "id": "B13_unverified_testimonials_not_shown_as_real",
+      "doc": "Seeded sample reviews are not presented as genuine customer feedback",
+      "status": "FAIL",
+      "detail": "sample testimonials visible by default: ['সুমাইয়া বেগম', 'নাদিয়া পারভীন', 'মো. হাসান']",
+      "seconds": 1.3
+    },
+    {
+      "id": "B14_no_horizontal_overflow",
+      "doc": "No sideways scrolling at 320/360/390/768/1280 px",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 35.7
+    },
+    {
+      "id": "B15_modal_accessibility",
+      "doc": "Modals: role=dialog, focus moves in, Escape closes, focus returns",
+      "status": "FAIL",
+      "detail": "missing role=dialog/aria-modal; dialog has no accessible name; keyboard focus not moved into dialog; Escape does not close the dialog",
+      "seconds": 3.2
+    },
+    {
+      "id": "B16_landmarks_and_headings",
+      "doc": "Each page has one <main>, one <h1>, a skip link and labelled navs/toggle",
+      "status": "FAIL",
+      "detail": "index.html: <main>=0; index.html: no skip link; index.html: hamburger lacks aria-label/aria-expanded; kazis.html: <main>=0; kazis.html: no skip link; kazis.html: hamburger lacks aria-label/aria-expanded; kazi-profile.html: <main>=0; kazi-profile.html: h1=0; kazi-profile.html: no skip link; kazi-profile.html: hamburger lacks aria-label/aria-expanded; feedback.html: <main>=0; feedback.html: no skip link; feedback.html: hamburger lacks aria-label/aria-expanded; join-kazi.html: <main>=0; join-kazi.html: no skip link; join-kazi.html: hamburger lacks aria-label/aria-expanded; about.html: <main>=0; about.html: no skip link; about.html: hamburger lacks aria-label/aria-expanded",
+      "seconds": 7.4
+    },
+    {
+      "id": "B17_all_form_controls_have_accessible_names",
+      "doc": "Every visible input/select/textarea has a programmatic label",
+      "status": "FAIL",
+      "detail": "index.html: 28 unlabeled controls; feedback.html: 17 unlabeled controls; join-kazi.html: 27 unlabeled controls",
+      "seconds": 3.2
+    },
+    {
+      "id": "B18_reduced_motion_respected",
+      "doc": "prefers-reduced-motion disables animations/transitions",
+      "status": "FAIL",
+      "detail": "6 elements still run long/looping animations under prefers-reduced-motion",
+      "seconds": 1.2
+    },
+    {
+      "id": "B19_axe_wcag22aa",
+      "doc": "axe-core: zero serious/critical WCAG 2.x A/AA violations on every page",
+      "status": "FAIL",
+      "detail": "26 serious/critical nodes -> index.html: frame-title×1, label×2, select-name×4 | kazis.html: label×1, select-name×2 | kazi-profile.html: label×1, select-name×2 | feedback.html: label×1, select-name×4 | join-kazi.html: label×2, select-name×3 | about.html: label×1, select-name×2",
+      "seconds": 22.7
+    },
+    {
+      "id": "B20_mobile_nav_works",
+      "doc": "Hamburger opens and closes the mobile menu and reports its state",
+      "status": "FAIL",
+      "detail": "aria-expanded not updated (is None)",
+      "seconds": 2.9
+    },
+    {
+      "id": "B21_kazi_profile_unknown_id_is_safe",
+      "doc": "kazi-profile.html with a hostile/unknown ?id falls back safely",
+      "status": "PASS",
+      "detail": "",
+      "seconds": 1.2
+    },
+    {
+      "id": "B22_text_contrast_computed",
+      "doc": "WCAG AA text contrast: computed for solid backgrounds, pixel-sampled for gradients",
+      "status": "FAIL",
+      "detail": "index.html: 40/191 fail, e.g. A 1.17:1; review-date 1.92:1 || about.html: 36/171 fail, e.g. DIV 1.00:1; tl-dot 1.23:1",
+      "seconds": 128.0
+    },
+    {
+      "id": "B23_feedback_page_renders_when_cdn_blocked",
+      "doc": "Core page content renders even if the third-party email script fails to load",
+      "status": "FAIL",
+      "detail": "review wall left blank because a script error aborted page initialisation",
+      "seconds": 1.2
+    },
+    {
+      "id": "B24_filled_config_lights_everything_up",
+      "doc": "With a completed js/config.js the real contacts, map, reviews and credentials appear",
+      "status": "ERROR",
+      "detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/baseline/js/config.js'",
+      "seconds": 0.0
+    },
+    {
+      "id": "B25_no_visible_placeholder_text",
+      "doc": "No visible file paths, 'coming soon'/TODO text or instructions to the site owner",
+      "status": "FAIL",
+      "detail": "index.html: ['assets/wedding-1.jpg', 'assets/wedding-2.jpg', 'assets/wedding-3.jpg']; kazis.html: ['assets/kazi-karim.jpg', 'assets/kazi-noman.jpg', 'assets/kazi-rahim.jpg']; kazi-profile.html: ['assets/kazi-younus.jpg']; feedback.html: ['assets/wedding-1.jpg', 'assets/wedding-2.jpg', 'assets/wedding-3.jpg']; about.html: ['assets/kazi-younus.jpg']",
+      "seconds": 6.7
+    }
+  ],
+  "external_hosts": [
+    "https://cdn.jsdelivr.net",
+    "https://fonts.googleapis.com",
+    "https://www.google.com"
+  ]
+}
